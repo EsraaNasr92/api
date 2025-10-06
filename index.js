@@ -16,9 +16,9 @@ app.post('/tshirt/:id', (req, res) => {
     const{ logo } = req.body;
 
     if(!logo){
-        return req.status(418).send({
+        return res.status(418).send({
             message: ' We need  logo here'
-        })
+        });
     }
 
     res.send({
