@@ -1,5 +1,8 @@
-const app = require('express')();
+const express = require('express');
+const app = express();
 const PORT = 8080;
+
+app.use(express.json())
 
 app.get('/tshirt', (req, res) => {
     res.status(200).send({
@@ -8,13 +11,12 @@ app.get('/tshirt', (req, res) => {
     })
 });
 
-
 app.post('/tshirt/:id', (req, res) => {
     const { id } = req.params;
     const{ logo } = req.body;
 
     if(!logo){
-        req.status(418).send({
+        return req.status(418).send({
             message: ' We need  logo here'
         })
     }
@@ -23,7 +25,8 @@ app.post('/tshirt/:id', (req, res) => {
         tshirt: `T-shirt with your ${logo} and ID of ${id}`
     })
 })
-/* app.listen(
+
+app.listen(
     PORT,
     () => console.log(`It's alive on http://localhost:${PORT}`)
-) */
+)
